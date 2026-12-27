@@ -1,0 +1,1 @@
+ALTER TABLE "order_confirmations" ADD COLUMN "high_value_approved_at" timestamp with time zone;

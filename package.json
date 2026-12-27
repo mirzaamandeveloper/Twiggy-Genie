@@ -1,0 +1,61 @@
+{
+  "name": "twiggy-genie",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev",
+    "dev:test": "tsx scripts/dev-test.ts",
+    "gemini:smoke": "tsx scripts/gemini-smoke.ts",
+    "eval": "tsx scripts/eval/run.ts",
+    "build": "next build",
+    "start": "next start",
+    "build:mcp": "tsc -p tsconfig.mcp.json",
+    "start:mcp": "node --env-file-if-exists=.env.local build/mcp-service/services/mcp-service/index.js",
+    "lint": "eslint",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run tests/dataset-integrity.test.ts tests/unit",
+    "test:e2e": "playwright test",
+    "db:generate": "drizzle-kit generate",
+    "db:migrate:dev": "tsx scripts/migrate.ts development",
+    "db:migrate:test": "tsx scripts/migrate.ts test",
+    "db:health:dev": "tsx scripts/db-health.ts development",
+    "db:health:test": "tsx scripts/db-health.ts test",
+    "db:seed:dev": "tsx scripts/seed.ts development",
+    "db:seed:test": "tsx scripts/seed.ts test",
+    "orders:simulate": "tsx scripts/simulate-orders.ts",
+    "test:integration": "tsx scripts/migrate.ts test && tsx scripts/seed.ts test && vitest run tests/integration --no-file-parallelism"
+  },
+  "dependencies": {
+    "@ai-sdk/google": "4.0.149",
+    "@modelcontextprotocol/client": "2.6.0",
+    "@modelcontextprotocol/server": "2.6.0",
+    "@neondatabase/serverless": "^1.2.2",
+    "@next/env": "^16.5.3",
+    "ai": "7.1.20",
+    "argon2": "^0.45.3",
+    "drizzle-orm": "^0.45.4",
+    "next": "16.5.3",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.66.1",
+    "@tailwindcss/turbopack": "4.3.3",
+    "@types/node": "^20",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "drizzle-kit": "^0.31.11",
+    "eslint": "^9.39.5",
+    "eslint-config-next": "16.5.3",
+    "tailwindcss": "4.3.3",
+    "tsx": "^4.23.16",
+    "typescript": "^5",
+    "vitest": "^4.1.12"
+  },
+  "overrides": {
+    "@esbuild-kit/core-utils": {
+      "esbuild": "^0.25.12"
+    }
+  }
+}
